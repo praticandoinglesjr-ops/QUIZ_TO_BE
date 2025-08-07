@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz: Verb "To Be" - Present</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: auto; padding: 20px; }
+    h2 { text-align: center; }
+    .question { margin-bottom: 20px; }
+    .question p { font-weight: bold; }
+    .result { font-size: 20px; font-weight: bold; margin-top: 20px; }
+    button { padding: 10px 15px; font-size: 16px; }
+  </style>
+</head>
+<body>
+
+  <h2>Quiz: Present of the Verb "To Be"</h2>
+
+  <form id="quizForm">
+    <!-- Questions will be inserted here -->
+  </form>
+
+  <button onclick="submitQuiz()">Submit Quiz</button>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    const questions = [
+      { q: "What ___ your name?", a: "B", options: ["am", "is", "are", "be"] },
+      { q: "I ___ a student.", a: "C", options: ["is", "are", "am", "be"] },
+      { q: "She ___ my sister.", a: "B", options: ["are", "is", "am", "be"] },
+      { q: "They ___ from Canada.", a: "C", options: ["am", "is", "are", "be"] },
+      { q: "He ___ a good teacher.", a: "A", options: ["is", "are", "am", "be"] },
+      { q: "We ___ friends.", a: "B", options: ["am", "are", "is", "be"] },
+      { q: "It ___ a beautiful day.", a: "C", options: ["are", "am", "is", "be"] },
+      { q: "You ___ very kind.", a: "C", options: ["is", "am", "are", "be"] },
+      { q: "I ___ happy today.", a: "C", options: ["is", "are", "am", "be"] },
+      { q: "John and Mary ___ at the park.", a: "C", options: ["is", "am", "are", "be"] },
+      { q: "My dog ___ small.", a: "C", options: ["am", "are", "is", "be"] },
+      { q: "They ___ at school.", a: "B", options: ["is", "are", "am", "be"] },
+      { q: "She ___ not here now.", a: "B", options: ["am", "is", "are", "be"] },
+      { q: "I ___ not tired.", a: "B", options: ["are", "am", "is", "be"] },
+      { q: "You ___ my best friend.", a: "A", options: ["are", "is", "am", "be"] },
+      { q: "He ___ not a doctor.", a: "B", options: ["are", "is", "am", "be"] },
+      { q: "We ___ not hungry.", a: "B", options: ["is", "are", "am", "be"] },
+      { q: "___ you a student?", a: "C", options: ["Am", "Is", "Are", "Be"] },
+      { q: "Where ___ your parents?", a: "B", options: ["is", "are", "am", "be"] },
+      { q: "This ___ my book.", a: "A", options: ["is", "are", "am", "be"] },
+      { q: "I ___ from Brazil.", a: "B", options: ["are", "am", "is", "be"] },
+      { q: "These ___ my friends.", a: "B", options: ["is", "are", "am", "be"] },
+      { q: "The cat ___ on the table.", a: "A", options: ["is", "are", "am", "be"] },
+      { q: "You ___ not alone.", a: "C", options: ["is", "am", "are", "be"] },
+      { q: "My brothers ___ tall.", a: "C", options: ["is", "am", "are", "be"] },
+      { q: "___ it your pencil?", a: "B", options: ["Am", "Is", "Are", "Be"] },
+      { q: "They ___ not tired.", a: "B", options: ["is", "are", "am", "be"] },
+      { q: "Where ___ she from?", a: "A", options: ["is", "are", "am", "be"] },
+      { q: "I ___ not ready.", a: "C", options: ["are", "is", "am", "be"] },
+      { q: "Who ___ your best friend?", a: "C", options: ["am", "are", "is", "be"] },
+    ];
+
+    const form = document.getElementById("quizForm");
+
+    questions.forEach((q, i) => {
+      const div = document.createElement("div");
+      div.className = "question";
+      div.innerHTML = `<p>${i + 1}. ${q.q}</p>` +
+        q.options.map((opt, idx) =>
+          `<label><input type="radio" name="q${i}" value="${String.fromCharCode(65 + idx)}"> ${opt}</label><br>`
+        ).join("");
+      form.appendChild(div);
+    });
+
+    function submitQuiz() {
+      let score = 0;
+      questions.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected && selected.value === q.a) {
+          score++;
+        }
+      });
+      document.getElementById("result").textContent = `You got ${score} out of ${questions.length} correct.`;
+    }
+  </script>
+</body>
+</html>
